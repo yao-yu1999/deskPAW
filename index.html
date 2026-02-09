@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Desktop Pet Companion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- TensorFlow.js and COCO-SSD for Local Recognition -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3"></script>
+    <style>
+      body {
+        background-color: #f3f4f6;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      }
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.1);
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(0, 0, 0, 0.2);
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: rgba(0, 0, 0, 0.3);
+      }
+      
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .pet-glow {
+        filter: drop-shadow(0 0 15px rgba(236, 72, 153, 0.8));
+        animation: pulse-glow 1.5s infinite;
+      }
+
+      @keyframes pulse-glow {
+        0% { filter: drop-shadow(0 0 10px rgba(236, 72, 153, 0.4)); }
+        50% { filter: drop-shadow(0 0 25px rgba(236, 72, 153, 1)); }
+        100% { filter: drop-shadow(0 0 10px rgba(236, 72, 153, 0.4)); }
+      }
+
+      @keyframes flip-horizontal {
+        0%, 100% { transform: scaleX(1); }
+        50% { transform: scaleX(-1); }
+      }
+
+      @keyframes jump-high {
+        0%, 100% { transform: translateY(0) scaleY(1); }
+        30% { transform: translateY(-60px) scaleY(1.1); }
+        50% { transform: translateY(-70px) scaleY(1.05) rotate(5deg); }
+        80% { transform: translateY(-20px) scaleY(0.9); }
+      }
+
+      @keyframes wiggle {
+        0%, 100% { transform: translateX(0) rotate(0deg); }
+        25% { transform: translateX(-5px) rotate(-5deg); }
+        75% { transform: translateX(5px) rotate(5deg); }
+      }
+
+      @keyframes spin-360 {
+        from { transform: rotate(0deg) scale(1); }
+        50% { transform: rotate(180deg) scale(1.2); }
+        to { transform: rotate(360deg) scale(1); }
+      }
+
+      @keyframes float-up-fade {
+        0% { transform: translateY(0) scale(0.5); opacity: 0; }
+        20% { opacity: 1; }
+        100% { transform: translateY(-120px) scale(1.5); opacity: 0; }
+      }
+
+      .animate-jump-high {
+        animation: jump-high 0.5s ease-out;
+      }
+
+      .animate-wiggle {
+        animation: wiggle 0.15s ease-in-out infinite;
+      }
+
+      .animate-spin-once {
+        animation: spin-360 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .particle {
+        position: absolute;
+        pointer-events: none;
+        animation: float-up-fade 1.2s forwards ease-out;
+        z-index: 60;
+      }
+
+      /* Scanning animation */
+      .scan-line {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: rgba(74, 222, 128, 0.5);
+        box-shadow: 0 0 8px rgba(74, 222, 128, 0.8);
+        animation: scan 2s linear infinite;
+        z-index: 5;
+      }
+
+      @keyframes scan {
+        0% { top: 0; }
+        100% { top: 100%; }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://esm.sh/@google/genai@^1.40.0",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
+    "recharts": "https://esm.sh/recharts@^3.7.0",
+    "@gradio/client": "https://esm.sh/@gradio/client@0.18.0"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

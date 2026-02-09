@@ -1,0 +1,8 @@
+{
+  "name": "Desktop Pet Companion",
+  "description": "A heartwarming virtual pet that interacts with your real pet via camera, manages health, and provides companionship.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
